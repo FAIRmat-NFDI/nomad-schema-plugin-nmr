@@ -27,11 +27,11 @@ license = { file = "LICENSE" }
 dependencies = [
     "nomad-lab >= 1.4.2",
     "python-magic-bin; sys_platform == 'win32'",
-    "nomad-simulations @ git+https://github.com/FAIRmat-NFDI/nomad-simulations.git@develop",
+    "nomad-simulations>=0.10.0",
 ]
 
 [project.urls]
-Repository = "https://github.com/FAIRmat-NFDI/nomad-schema-plugin-nmr "
+Repository = "https://github.com/FAIRmat-NFDI/nomad-schema-plugin-nmr"
 
 [project.optional-dependencies]
 dev = [
