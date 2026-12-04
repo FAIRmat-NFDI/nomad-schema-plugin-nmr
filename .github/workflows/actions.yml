@@ -6,7 +6,7 @@ jobs:
   install-and-test:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Install uv and set the python version
       uses: astral-sh/setup-uv@v7
       with:
@@ -27,7 +27,7 @@ jobs:
   ruff-linting:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/ruff-action@v3
       - run: ruff check .
       # Uncomment the following line to enable format check
