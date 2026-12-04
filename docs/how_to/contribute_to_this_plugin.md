@@ -2,6 +2,23 @@
 
 Run the relevant tests before opening a pull request against `main`.
 
+## Simulations compatibility
+
+The **Simulations compatibility** workflow runs the full NMR test suite against
+the built wheel with three selections of `nomad-simulations`:
+
+- The minimum release declared in `pyproject.toml`.
+- The latest stable release satisfying that requirement, resolved from PyPI.
+- The exact release or Git commit selected by the simulation parsers' `uv.lock`
+  on `develop`, including versions between the minimum and latest releases.
+
+It runs on pull requests, pushes to `main`, and weekly so upstream updates are
+checked even when NMR does not change. Run it manually with `parser_ref` to test
+a specific parser branch, tag, or commit. Job summaries record the parser
+revision, selected requirement, and installed versions. The parser job tests
+NMR with the parser's simulations selection; it does not install or run the
+parser suite or reproduce the complete parser/distro environment.
+
 ## Release workflow
 
 Package versions come from Git tags through `setuptools-scm`; no manual version
