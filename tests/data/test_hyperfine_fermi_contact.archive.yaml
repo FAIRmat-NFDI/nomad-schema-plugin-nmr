@@ -3,5 +3,5 @@ data:
   value:
   - 0.140601
   # entity_ref:
-  #   m_def: nomad_simulations.schema_packages.atoms_state.AtomsState
+  #   m_def: nomad_simulations.schema_packages.particle_state.AtomState
   #   chemical_symbol: 'H'
