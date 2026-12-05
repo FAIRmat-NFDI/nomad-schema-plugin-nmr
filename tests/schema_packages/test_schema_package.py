@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 from nomad.client import normalize_all, parse
 from nomad_simulations.schema_packages.model_system import (
-    AtomsState,
+    AtomState,
     ModelSystem,
 )
 
@@ -40,7 +40,7 @@ from tests.schema_packages.sample_magres_data import (
 test_files = glob.glob(os.path.join('tests', 'data', '*.archive.yaml'))
 magnetic_shielding = MagneticShielding
 indirect_spin_spin_coupling = IndirectSpinSpinCoupling
-atoms_state = AtomsState
+atoms_state = AtomState
 model_system = ModelSystem
 
 
@@ -241,7 +241,7 @@ def test_schema_package(test_file):
     # Test Magnetic Shielding
     elif name == 'MagneticShielding':
         check_magnetic_shielding(entry_archive.data)
-    # Test Electric Field Gradient  
+    # Test Electric Field Gradient
     elif name == 'ElectricFieldGradient':
         check_electric_field_gradient(entry_archive.data)
     # Test Indirect Spin-Spin Coupling
@@ -271,10 +271,10 @@ def test_atoms_state_name_resolution_mag_shielding():
     # Extract atom data from the MS_data
     _, atom_data = list(enumerate(data))[0]
 
-    # Create AtomsState object to represent the atom
+    # Create AtomState object to represent the atom
     atoms_state_data = atoms_state(label=f"{atom_data[0]}_{atom_data[1]}")
 
-    # Create a dummy AtomicCell and assign the AtomsState object to it
+    # Create a dummy AtomicCell and assign the AtomState object to it
     model_system.particle_states = [atoms_state_data]
     atoms_state_data.m_parent = model_system
 
@@ -296,11 +296,11 @@ def test_atoms_state_name_resolution_isc():
     # Extract the atom data from the dummy ISC_DATA
     _, atom_data = list(enumerate(data))[0]
 
-    # Create AtomsState objects for both atoms involved in the coupling
+    # Create AtomState objects for both atoms involved in the coupling
     atoms_state_1 = atoms_state(label=f"{atom_data[0]}_{atom_data[1]}")
     atoms_state_2 = atoms_state(label=f"{atom_data[2]}_{atom_data[3]}")
 
-    # Create a dummy AtomicCell and assign both AtomsState objects to it
+    # Create a dummy AtomicCell and assign both AtomState objects to it
     model_system.particle_states = [atoms_state_1, atoms_state_2]
     atoms_state_1.m_parent = model_system
     atoms_state_2.m_parent = model_system
