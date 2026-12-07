@@ -27,7 +27,7 @@ license = { file = "LICENSE" }
 dependencies = [
     "nomad-lab >= 1.4.2",
     "python-magic-bin; sys_platform == 'win32'",
-    "nomad-simulations>=0.10.0",
+    "nomad-simulations>=0.11.0",
 ]
 
 [project.urls]
