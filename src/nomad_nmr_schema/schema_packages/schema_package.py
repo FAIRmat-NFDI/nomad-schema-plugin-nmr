@@ -9,8 +9,8 @@ if TYPE_CHECKING:
 
 from nomad.datamodel.metainfo.basesections import Entity
 from nomad.metainfo import Quantity, SchemaPackage, Section, SubSection
-from nomad_simulations.schema_packages.particle_state import AtomState
 from nomad_simulations.schema_packages.outputs import Outputs as BaseOutputs
+from nomad_simulations.schema_packages.particle_state import AtomState
 from nomad_simulations.schema_packages.physical_property import PhysicalProperty
 
 from .tensor_utils import NMRTensor, TensorConvention
