@@ -9,8 +9,8 @@ if TYPE_CHECKING:
 
 from nomad.datamodel.metainfo.basesections import Entity
 from nomad.metainfo import Quantity, SchemaPackage, Section, SubSection
-from nomad_simulations.schema_packages.atoms_state import AtomsState
 from nomad_simulations.schema_packages.outputs import Outputs as BaseOutputs
+from nomad_simulations.schema_packages.particle_state import AtomState
 from nomad_simulations.schema_packages.physical_property import PhysicalProperty
 
 from .tensor_utils import NMRTensor, TensorConvention
@@ -23,8 +23,8 @@ def resolve_name_from_entity_ref(
     ) -> str:
     """
     Resolves the `name` of the atom-resolved `PhysicalProperty` from the `entity_ref`
-    by assigning a label corresponding to the `AtomsState.chemical_symbol` and a number
-    corresponding to the position in the list of `AtomsState`.
+    by assigning a label corresponding to the `AtomState.chemical_symbol` and a number
+    corresponding to the position in the list of `AtomState`.
 
     Args:
         entities (list[Entity]): The list of entities to resolve the site name from.
@@ -40,9 +40,9 @@ def resolve_name_from_entity_ref(
     name = []
     for entity in entities:
         atoms_state = entity
-        if (not atoms_state or not hasattr(atoms_state, 'label') 
+        if (not atoms_state or not hasattr(atoms_state, 'label')
             or not atoms_state.label):
-            logger.error('Could not find valid label on AtomsState.')
+            logger.error('Could not find valid label on AtomState.')
             return ''
         name.append(atoms_state.label)
     return '-'.join(name)
@@ -58,7 +58,7 @@ class MagneticShielding(PhysicalProperty):
 
     This property will appear as a list under `Outputs` where each of the elements
     correspond to an atom in the unit cell.
-    The specific atom is known by defining the reference to the specific `AtomsState`
+    The specific atom is known by defining the reference to the specific `AtomState`
     under `ModelSystem.cell.atoms_state` using `entity_ref`.
     """
 
@@ -231,7 +231,7 @@ class ElectricFieldGradient(PhysicalProperty):
     This class by default refers to the 'total' contribution to the EFG. This property
     will appear as a list under `Outputs` where each of the elements correspond to an
     atom in the unit cell.
-    The specific atom is known by defining the reference to the specific `AtomsState`
+    The specific atom is known by defining the reference to the specific `AtomState`
     under `ModelSystem.cell.atoms_state` using `entity_ref`.
     """
 
@@ -272,7 +272,7 @@ class ElectricFieldGradient(PhysicalProperty):
     )
 
     def __init__(
-        self, m_def: 'Section' = None, m_context: 'Context' = None, 
+        self, m_def: 'Section' = None, m_context: 'Context' = None,
         indices=None, **kwargs
     ) -> None:
         super().__init__(m_def, m_context, **kwargs)
@@ -328,18 +328,18 @@ class BaseIndirectSpinSpinCoupling(PhysicalProperty):
     )
 
     entity_ref_1 = Quantity(
-        type=AtomsState,
+        type=AtomState,
         description="""
         Reference to the first entity that the coupling refers to. In this case, this
-        is the first `AtomsState` in the pair of atoms that the coupling refers to.
+        is the first `AtomState` in the pair of atoms that the coupling refers to.
         """,
     )
 
     entity_ref_2 = Quantity(
-        type=AtomsState,
+        type=AtomState,
         description="""
         Reference to the second entity that the coupling refers to. In this case, this
-        is the second `AtomsState` in the pair of atoms that the coupling refers to.
+        is the second `AtomState` in the pair of atoms that the coupling refers to.
         """,
     )
 
